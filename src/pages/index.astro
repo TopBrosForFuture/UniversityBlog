@@ -3,15 +3,42 @@ import Layout from '../layouts/Layout.astro';
 import Button from '../components/ui/Button.astro';
 import { BRAND } from 'astro:schema';
 import Carousel from '../components/ui/Carousel.astro';
+import CardsNotices from '../components/ui/CardsNotices.astro';
 import FlipCard from '../components/ui/Target.astro';
+import { db, News, Convocatorias, eq, desc } from 'astro:db';
+
+// Obtener noticias de la Soce con id = 1, ordenadas por fecha (más reciente primero)
+const noticias = await db
+  .select()
+  .from(News)
+  .where(eq(News.socesId, 1))
+  .orderBy(desc(News.fecha)); // Ordenar por fecha (más reciente primero)
+
+const convocatorias = await db
+  .select()
+  .from(Convocatorias)
+  .orderBy(desc(Convocatorias.fecha)); // Ordenar por fecha (más reciente primero)
+
+//carrusell
+const modules = import.meta.glob('../Image/FilArt/*.{png,jpg,jpeg,gif}', { eager: true });
+
+const images = Object.values(modules)
+  .map(mod => {
+    if (typeof mod === 'string') return { src: mod };
+    if (mod && typeof mod === 'object' && 'default' in mod) return mod.default;
+    if (mod && typeof mod === 'object' && 'src' in mod) return mod;
+    return null;
+  })
+  .filter(Boolean);
 ---
 
+
 <Layout
-  title="Inicio - Mi App Astro"
+  title="OSCES - FNI"
   description="Bienvenido a mi aplicación construida con Astro y las mejores prácticas de desarrollo web"
 >
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-blue-200 to-indigo-50 py-20">
+  <!-- ======================= PRESENTACIÓN ======================= -->
+  <section class="bg-gradient-to-r from-blue-300 to-indigo-500 py-5">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center">
         <div class="flex justify-between items-center ">
@@ -27,153 +54,154 @@ import FlipCard from '../components/ui/Target.astro';
 
         <div class="flex gap-6 items-center py-5">
           <div class="w-3/5 flex-none">
-            <p class="text-xl text-gray-600 text-justify px-4">
+            <p class="text-xl text-gray-800 text-justify px-4">
               Las sociedades científicas contribuyen al desarrollo estudiantil y al desarrollo profesional
               forjando jóvenes con ganas de aprender y que tengan la valentía de sobresalir entre todos los demás.
               <br><br>Por ello, la Facultad Nacional de Ingeniería de la Universidad Técnica de Oruro comprende con 11 
               sociedades científicas actualmente, las cuales son representadas por la Organización de Sociedades Científicas de Estudiantes de la F.N.I. (OSCE-FNI)
-            </p>            
+            </p>
+                      <div class="flex flex-col sm:flex-row gap-4 pt-6">
+            <a href="#historia" 
+               class="inline-flex items-center justify-center bg-yellow-400 hover:bg-yellow-300 text-gray-900 px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 group">
+              <span>Conocer Más</span>
+              <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </a>
+            <a href="#sociedades" 
+               class="inline-flex items-center justify-center border-2 border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+              Ver Sociedades
+            </a>
+          </div>            
           </div>
-          <div class="w-2/5 flex-none ">
-            <Carousel ></Carousel>
-          </div> 
-        </div>
-
-
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button href="/about" variant="primary" size="lg"> Conocer más </Button>
-          <Button href="/blog" variant="secondary" size="lg"> Ver blog </Button>
-        </div>
+          
+          <div class="lg:col-span-2">
+            <div class="relative">
+              <div class="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-600/20 rounded-3xl blur-xl transform scale-105"></div>
+              <div class="relative bg-white/10 backdrop-blur-lg rounded-3xl p-6 shadow-2xl border border-white/20">
+                <Carousel images={images} />
+              </div>
+            </div>
+          </div>
+        </div>        
       </div>
     </div>
   </section>
 
-  <!-- Features Section -->
-  <section class="py-20 bg-white">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl font-bold text-gray-900 mb-4">Historia</h2>
-        <p class="text-gray-600 max-w-2xl mx-auto">
-          Construida con tecnologías modernas y siguiendo las mejores prácticas
-        </p>
+
+  <!-- ======================= HISTORIA ======================= -->
+  <section class="py-5 bg-white" id="historia">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-3xl p-8 md:p-12">
+      <div class="text-center  py-4">
+        <h2 class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Historia</h2>
+        <div >
+          <p class="text-2xl  text-black text-justify mx-auto py-4 ">
+            La Organización de Sociedades Científicas Estudiantiles (OSCE-FNI) fue creada hace 
+            algunos años con el propósito de unificar y coordinar todas las sociedades científicas 
+            pertenecientes a la Facultad Nacional de Ingeniería (FNI). Su objetivo principal es modernizar 
+            y reestructurar el enfoque tradicional, muchas veces fragmentado y desactualizado, que existía 
+            en la gestión y funcionamiento de estas sociedades.
+          </p>
+          <p class="text-2xl text-black  text-justify mx-auto">
+            A través de OSCE-FNI, se busca fomentar la colaboración entre las diferentes sociedades, 
+            potenciar el desarrollo académico y científico de los estudiantes, así como promover actividades 
+            conjuntas que enriquezcan la formación integral dentro de la facultad. Esta organización actúa como 
+            un ente rector que facilita la comunicación, planificación y ejecución de proyectos que beneficien 
+            a toda la comunidad estudiantil de la FNI, promoviendo un sentido de pertenencia, innovación y trabajo 
+            en equipo.
+          </p>          
+        </div>
+
       </div>
-      <div class="text-center mb-16">
+    </div>
+  </section>
+
+  <!-- ======================= AUTORIDADES ======================= -->
+  <section class=" bg-white py-10">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">      
+      <div class="text-center mb-16" id="direc">
         <h2 class="text-3xl font-bold text-gray-900 mb-4">Nuestras Autoridades</h2>
         <div class="flex flex-wrap justify-center gap-6">
           <FlipCard 
-            name="M.Sc. Ing. Pedro Román Vallejos Mamani"
-            role="Director de la Dirección de Investigación Científica y Tecnolófica U.T.O. (DICyT)"
-            email=""
-            phone="+591 72462547"
-            photo="src/Image/Im_Inicio/Dicyt.jpg"
-            facebook=""
-            linkedin=""
-          />
-          <FlipCard 
             name="M.Sc. Ing. Ramiro Franz Aliendre García"
             role="Decano de la Facultad Nacional de Ingeniería"
+            biografia="Especialista en control automatico de procesos y automatizacion industrial. Participó en pasantias de investigación en la Universidade Federal de Santa Catarina, Florianópolis, Brasil y la Technical University of Delft, Delft, Holanda. Disertante en varias universidades e industrias del extranjero. Consultor internacional en Control Automatico y Automatización Industrial. Par evaluador internacional de carreras de ingeniería."
             email=""
             phone=""
             photo="src/Image/Im_Inicio/Decano.jpg"
-            facebook=""
-            linkedin=""
+
           /> 
           <FlipCard 
             name="M.Sc. Ing. Miguel Alejandro Ruíz"
             role="Vicedecano de la Facultad Nacional de Ingeniería"
+            biografia=""
             email=""
             phone=""
             photo="src/Image/Im_Inicio/Vicedecano.jpg"
-            facebook=""
-            linkedin=""
+
+          />
+          <FlipCard 
+            name="M.Sc. Ing. Pedro Román Vallejos Mamani"
+            role="Director de la Dirección de Investigación Científica y Tecnolófica U.T.O. (DICyT)"
+            biografia=""
+            email=""
+            phone="+591 72462547"
+            photo="src/Image/Im_Inicio/Dicyt.jpg"
+
           />  
           <FlipCard 
             name="Ph.D. Ing. Amilkar Ernesto Ilaya Ayza"
             role="Director de Dirección de Postgradi e Investigación Científica F.N.I. (DPIC - FNI)"
+            biografia={[
+                  "El Dr.Ing. Amilkar Ernesto Ilaya Ayza es ingeniero civil de la Facultad Nacional de Ingeniería de la Universidad Técnica de Oruro y Doctor en Ingeniería del Agua y Medioambiental de la Universidad Politécnica de Valencia (España), donde su tesis doctoral fue distinguida con la calificación máxima: sobresaliente, “Cum Laude”. Su formación incluye además tres maestrías relacionadas con la gestión del agua, hidráulica y tecnologías de protección ambiental. También posee una especialidad en sistemas de posicionamiento por satélite (GPS), realizada en la Universidad Politécnica de Madrid, y diplomados en Sistemas de Información Geográfica (SIG) y en Administración Pedagógica del Aula en Educación Superior.",
+                  "Es autor de varios artículos científicos publicados en revistas científicas de alto impacto, contribuyendo al avance del conocimiento en áreas como el diseño de redes hidráulicas, el suministro intermitente de agua y la optimización de sistemas de distribución. Ha presentado sus investigaciones en congresos internacionales realizados en España, Francia, México, Brasil, Cuba y Perú, y participa como revisor en prestigiosas revistas científicas internacionales.",
+                  "Ha trabajado en el diseño, construcción, supervisión y fiscalización de obras hidráulicas, sistemas de agua potable, alcantarillado y riego, principalmente. Asimismo, formó parte del personal técnico del Servicio Local de Acueductos y Alcantarillado de Oruro. ",
+                  "Tiene una participación activa en el desarrollo de normas técnicas y en la formación de profesionales en ingeniería civil. Fue docente en la Universidad Mayor de San Andrés (La Paz) y la Universidad Católica Boliviana San Pablo (La Paz). Actualmente es profesor de postgrado y docente de la Carrera de Ingeniería Civil y del Departamento de Matemáticas de la Facultad Nacional de Ingeniería de la Universidad Técnica de Oruro.",
+            ]}
             email=""
             phone=""
-            photo="src/Image/Im_Inicio/"
-            facebook=""
-            linkedin=""
+            photo="src/Image/Im_Inicio/Depic.jpeg"
+
           />
           <FlipCard 
             name="Univ. Rodrigo Ledezma"
             role="Presidente de la Organización de Sociedades Científicas de la F.N.I. (O.S.C.E. - FNI)"
+            biografia=""
             email=""
             phone="+591 71857038"
-            photo="src/Image/Im_Inicio/Osce.jpg"
-            facebook=""
-            linkedin=""
+            photo=""
+
           />                     
         </div>
 
         
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="text-center p-6">
-          <div
-            class="w-12 h-12 bg-blue-100 rounded-lg mx-auto mb-4 flex items-center justify-center"
-          >
-            <svg
-              class="w-6 h-6 text-blue-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-            </svg>
-          </div>
-          <h3 class="text-xl font-semibold text-gray-900 mb-2">Rápido</h3>
-          <p class="text-gray-600">Optimizado para rendimiento con Astro</p>
-        </div>
 
-        <div class="text-center p-6">
-          <div
-            class="w-12 h-12 bg-green-100 rounded-lg mx-auto mb-4 flex items-center justify-center"
-          >
-            <svg
-              class="w-6 h-6 text-green-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-          </div>
-          <h3 class="text-xl font-semibold text-gray-900 mb-2">Confiable</h3>
-          <p class="text-gray-600">Construido con las mejores prácticas</p>
-        </div>
-
-        <div class="text-center p-6">
-          <div
-            class="w-12 h-12 bg-purple-100 rounded-lg mx-auto mb-4 flex items-center justify-center"
-          >
-            <svg
-              class="w-6 h-6 text-purple-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-              ></path>
-            </svg>
-          </div>
-          <h3 class="text-xl font-semibold text-gray-900 mb-2">Accesible</h3>
-          <p class="text-gray-600">Diseñado para todos los usuarios</p>
-        </div>
-      </div>
-    </div>
   </section>
+
+  <!-- ======================= CONVOCATORIAS ======================= -->
+
+<section class="bg-white py-10 px-6 sm:px-12 lg:px-16" id="convocatorias">
+  <div class="flex flex-wrap gap-6 items-start">
+    <h2 class="w-full text-center text-3xl font-bold text-gray-900 mb-4">
+      Convocatorias
+    </h2>
+    <!-- Mostrar convocatorias -->
+    <CardsNotices noticias={convocatorias} />
+  </div>
+</section>
+
+  <!-- ======================= NOTICIAS ======================= -->
+
+<section class="bg-white py-10 px-6 sm:px-12 lg:px-16" id="noticias">
+  <div class="flex flex-wrap gap-6 items-start">
+    <h2 class="w-full text-center text-3xl font-bold text-gray-900 mb-4">
+      Noticias 
+    </h2>
+    <!-- Mostrar noticias OSCE -->
+    <CardsNotices noticias={noticias} />
+  </div>
+</section>
+
+
 </Layout>
