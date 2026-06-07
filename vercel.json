@@ -1,7 +1,4 @@
 {
-  "build": {
-    "env": {
-      "NPM_CONFIG_FROZEN_LOCKFILE": "false"
-    }
-  }
+  "installCommand": "pnpm install --no-frozen-lockfile --ignore-scripts",
+  "buildCommand": "pnpm astro build --remote"
 }

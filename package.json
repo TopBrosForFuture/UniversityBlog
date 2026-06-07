@@ -2,21 +2,24 @@
   "name": "minor-matter",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@11.2.2",
   "scripts": {
     "dev": "astro dev",
-    "build": "ASTRO_DATABASE_FILE=./local.db ASTRO_DB_REMOTE_URL=file:./local.db astro build && cp ./local.db ./dist/local.db",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint . --ext .js,.ts,.astro",
     "format": "prettier . --write"
   },
   "dependencies": {
-    "@astrojs/db": "^0.15.0",
+    "@astrojs/db": "^0.15.1",
     "@astrojs/node": "^9.3.0",
     "@astrojs/sitemap": "^3.4.1",
+    "@astrojs/vercel": "^8.2.3",
     "@tailwindcss/vite": "^4.1.8",
     "astro": "^5.8.1",
     "bcryptjs": "^3.0.2",
+    "jose": "^6.2.3",
     "pnpm": "^10.11.1",
     "tailwindcss": "^4.1.8"
   },
@@ -33,5 +36,8 @@
     "prettier": "3.5.3",
     "prettier-plugin-astro": "^0.14.1",
     "typescript-eslint": "^8.33.0"
+  },
+  "engines": {
+    "node": "22"
   }
 }

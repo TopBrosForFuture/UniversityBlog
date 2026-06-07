@@ -1,19 +1,18 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import db from '@astrojs/db';
-import node from '@astrojs/node';
-
 import sitemap from '@astrojs/sitemap';
+import vercel from '@astrojs/vercel';
 
-// https://astro.build/config
 export default defineConfig({
+  site: 'https://university-blog-o80g09i4u-gatos-projects-b46d88be.vercel.app',
   integrations: [db(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },
-  output: 'server', // Necesario para las API routes y middleware
-  adapter: node({
-    mode: 'standalone',
-  }),
+  output: 'server',
+  adapter: vercel(),
+  security: {
+    checkOrigin: false
+  }
 });

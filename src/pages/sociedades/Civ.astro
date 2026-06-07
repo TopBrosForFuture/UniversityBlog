@@ -1,0 +1,219 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/ui/Button.astro';
+import { BRAND } from 'astro:schema';
+import Carousel from '../../components/ui/Carousel.astro';
+import FlipCard from '../../components/ui/MemberCardSimple.astro';
+import ImageFocusGallery from '../../components/ui/ImageFocusGallery.astro';
+import CardsNotices from '../../components/ui/CardsNotices.astro';
+import { db, News, eq, desc } from 'astro:db';
+import { Miembros } from 'astro:db';
+
+
+const noticias = await db
+  .select()
+  .from(News)
+  .where(eq(News.socesId, 3))
+  .orderBy(desc(News.fecha)); // Ordenar por fecha (más reciente primero)
+
+
+const items = [
+  {
+    img: '/Image/SocCiv/Logo_carrera1.png',
+    text: 'Carrera de Ing. Civil',
+    text_URL: 'https://www.facebook.com/p/Ingenier%C3%ADa-Civil-FNI-Oficial-61555386868039/',
+  },
+  {
+    img: '/Image/SocCiv/Logo_Soc.png',
+    text: 'So.C.E.I.C.',
+    text_URL: 'https://www.facebook.com/profile.php?id=61564625678940',
+  },
+];
+
+const miembros = await db
+.select()
+.from(Miembros)
+.where(eq(Miembros.socesId, 3));
+
+---
+
+<Layout
+  title="So.C.E.I.C."
+  description="Bienvenido a mi aplicación construida con Astro y las mejores prácticas de desarrollo web"
+>
+  <!-- ======================= PRESENTACIÓN ======================= -->
+  <section class="bg-[#023059] rounded-2xl mx-4 mt-4 px-6 py-7 relative overflow-hidden">
+  <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/5"></div>
+  <div class="absolute -bottom-12 -left-8 w-32 h-32 rounded-full bg-white/5"></div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+    <div>
+      <div class="flex gap-2 flex-wrap mb-4">
+        <span class="bg-teal-300/15 border border-teal-300/40 text-teal-300 text-xs font-medium px-3 py-1 rounded-full tracking-wide">
+          Universidad Técnica de Oruro
+        </span>
+        <span class="bg-teal-300/15 border border-teal-300/40 text-teal-300 text-xs font-medium px-3 py-1 rounded-full tracking-wide">
+          Facultad Nacional de Ingeniería
+        </span>
+      </div>
+
+      <h1 class="text-3xl font-bold text-white leading-tight mb-3">
+        Sociedad Científica de Estudiantes<br>
+        de <span class="text-teal-300 italic">Ingeniería Civil</span>
+      </h1>
+
+      <div class="w-10 h-0.5 bg-teal-300/50 mb-4 rounded"></div>
+
+      <p class="text-white/60 text-sm leading-relaxed mb-6 max-w-lg text-justify">
+         La SOCIEDAD CIENTIFICA DE ESTUDIANTES DE INGENIERÍA CIVIL 
+              (So.C.E.I.C.) fué fundada el 24 de Marzo de 2018 y es acreditada bajo 
+              el Honorable Consejo Universitario.
+      </p>
+
+      <div class="flex items-center gap-4 flex-wrap">
+        <a href="#noticias" class="inline-flex items-center gap-2 bg-teal-300 text-[#115464] text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-teal-200 transition-colors">
+          Ver noticias
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#mision" class="text-white/50 text-sm hover:text-white/80 transition-colors underline underline-offset-4">
+          Misión y Visión
+        </a>
+      </div>
+
+      <div class="flex gap-6 mt-7 pt-5 border-t border-white/10">
+        <div>
+          <span class="block text-2xl font-bold text-teal-300">2018</span>
+          <span class="text-white/40 text-xs mt-0.5 block">Año de fundación</span>
+        </div>
+        <div class="w-px bg-white/10"></div>
+        <div>
+          <span class="block text-2xl font-bold text-teal-300">F.N.I.</span>
+          <span class="text-white/40 text-xs mt-0.5 block">Facultad</span>
+        </div>
+        <div class="w-px bg-white/10"></div>
+        <div>
+          <span class="block text-2xl font-bold text-teal-300">U.T.O.</span>
+          <span class="text-white/40 text-xs mt-0.5 block">Universidad</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <div class="rounded-xl overflow-hidden bg-white/8 border border-white/10 p-4">
+        <ImageFocusGallery items={items} textColor="text-white" columnsPerRow={2} />
+      </div>
+    </div>
+  </div>
+</section>
+
+   <!-- ======================= NOTICIAS ======================= -->
+  <section class="max-w-5xl mx-auto px-6 py-12" id="noticias">
+    <h2 class="text-3xl font-bold text-gray-900 mb-2">Noticias</h2>
+    <div class="w-9 h-1 bg-[#023059] rounded mb-6"></div>
+    <CardsNotices noticias={noticias} />
+  </section>
+
+  <!-- ======================= DIRECTIVA ======================= -->
+  {miembros.length > 0 && (
+    <section class="max-w-5xl mx-auto px-6 py-12" id="direc">
+      <h2 class="text-3xl font-bold text-gray-900 mb-2">Nuestra Directiva</h2>
+      <div class="w-9 h-1 bg-[#023059] rounded mb-6"></div>
+      <FlipCard socesId={3} />
+    </section>
+  )}
+
+  <!-- ======================= MISION Y VISION ======================= -->
+    <section class="max-w-5xl mx-auto px-6 pb-12" id="mision">
+    <h2 class="text-3xl font-bold text-gray-900 mb-2">Misión y Visión</h2>
+    <div class="w-9 h-1 bg-[#023059] rounded mb-6"></div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white border border-gray-100 rounded-2xl p-6 border-t-4 border-t-[#023059] hover:shadow-md transition-shadow">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-[#023059]/10 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-[#023059]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900">Nuestra Misión</h3>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed text-justify">
+          La SOCIEDAD CIENTIFICA DE ESTUDIANTES DE INGENIERIA CIVIL tiene la misión de desarrollar y 
+          producir investigación científica-tecnológica en beneficio y progreso de la sociedad, e 
+          interactuar con la comunidad estudiantil.
+        </p>
+      </div>
+
+      <div class="bg-white border border-gray-100 rounded-2xl p-6 border-t-4 border-t-amber-400 hover:shadow-md transition-shadow">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-amber-50 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900">Nuestra Visión</h3>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed text-justify">
+          La SOCIEDAD CIENTIFICA DE ESTUDIANTES DE INGENIERIA CIVIL, busca motivar una cultura de 
+          investigación y planificación de manera que sea competitiva a nivel nacional e internacional, 
+          llegando a formar líderes del mañana con ideas innovadoras, comprometidos con el desarrollo del país, 
+          sirviendo de modelo a través del cumplimiento de sus principios. 
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= REFERENCIAS / REQUISITOS ======================= -->
+  <section class="max-w-5xl mx-auto px-6 pb-16" id="unirse">
+    <h2 class="text-3xl font-bold text-gray-900 mb-2">¿Cómo ser parte?</h2>
+    <div class="w-9 h-1 bg-[#023059] rounded mb-6"></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <div class="bg-white border border-gray-100 rounded-2xl p-6 text-center hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 bg-blue-50 rounded-2xl mx-auto mb-4 flex items-center justify-center">
+          <svg class="w-6 h-6 text-[#023059]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold text-gray-900 mb-2">Matrícula Universitaria</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">
+          Presenta tu matrícula del semestre actual.
+        </p>
+        <a href="https://matricula.uto.edu.bo/" target="_blank" class="inline-block mt-3 text-xs text-[#023059] font-medium hover:underline">
+          Consulta tu matrícula →
+        </a>
+      </div>
+
+      <div class="bg-white border border-gray-100 rounded-2xl p-6 text-center hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 bg-green-50 rounded-2xl mx-auto mb-4 flex items-center justify-center">
+          <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold text-gray-900 mb-2">Carnet de Identidad</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">
+          Carnet de identidad o carnet universitario para identificarte.
+        </p>
+      </div>
+
+      <div class="bg-white border border-gray-100 rounded-2xl p-6 text-center hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 bg-amber-50 rounded-2xl mx-auto mb-4 flex items-center justify-center">
+          <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold text-gray-900 mb-2">Formulario de Inscripción</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">
+          Formulario de no participación de alguna entidad política o partidaria.
+        </p>
+        <a href="https://docs.google.com/spreadsheets/d/1FtsuWQa7_OlWuXJzL_LDw1zUMV1zT7FC/edit" target="_blank" class="inline-block mt-3 text-xs text-[#023059] font-medium hover:underline">
+          Ir al formulario →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</Layout>

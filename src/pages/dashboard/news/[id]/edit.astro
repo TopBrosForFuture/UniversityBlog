@@ -9,7 +9,7 @@ import { getUserFromRequest } from '../../../../utils/session';
 import { requireRole } from '../../../../utils/auth';
 import { db, News, eq, and } from 'astro:db';
 
-const user = getUserFromRequest(Astro.request);
+const user = await getUserFromRequest(Astro.request);
 
 if (!user || !requireRole(user, ['user'])) {
   return Astro.redirect('/login');
@@ -70,6 +70,13 @@ const error = urlParams.get('error');
           type="text"
           label="Enlace Relacionado (opcional)"
           value={noticiaEdit.link || ''}
+          required={false}
+        />
+        <Input
+          name="link2"
+          type="text"
+          label="Enlace Relacionado (opcional)"
+          value={noticiaEdit.link2 || ''}
           required={false}
         />
 
